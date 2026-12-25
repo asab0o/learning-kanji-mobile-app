@@ -11,6 +11,41 @@
 - **サーバーを持たない。** 通信は RevenueCat の購入処理だけで、学習データは端末の SQLite に閉じる
 - **ライブAI生成をしない。** 会話文もイラストも事前生成した静的アセット
 
+## アプリの流れ / App flow
+
+実線は画面の移動、点線は端末の SQLite への記録。
+
+Solid arrows are screen transitions. Dotted arrows are writes to the on-device SQLite database.
+
+```mermaid
+flowchart TD
+  S["起動 / Launch"] --> T{{"今日の学習 / Today"}}
+  T <-->|初回のみ / First launch only| O["オンボーディング<br/>Onboarding"]
+  T --> C["会話文<br/>Conversation"]
+  T --> V["復習<br/>Review"]
+  T --> G["漢字の樹の一覧<br/>Kanji trees"]
+  T -->|未購読 / Not subscribed| P["課金画面<br/>Paywall"]
+
+  C -->|新出漢字あり / New kanji| K["漢字フォーカス<br/>Kanji focus"]
+  C -->|新出漢字なし / No new kanji| B(["今日の学習に戻る<br/>Back to Today"])
+  K -->|出せる語あり / Word available| Q["推測クイズ<br/>Guess quiz"]
+  K -->|出せる語なし / No word| B
+  V -->|任意 / Optional| Q
+  V --> B
+  Q --> B
+  G --> W["1字の樹<br/>Single kanji tree"]
+  W --> KV["漢字フォーカス(見るだけ)<br/>Kanji focus, view only"]
+
+  C -.-> LE[("lesson_events")]
+  K -.-> LE
+  V -.-> RE[("review_events")]
+  Q -.-> QA[("quiz_attempts")]
+```
+
+シーケンス図・状態遷移図・ER図は [`docs/flows.md`](docs/flows.md) にある。
+
+See [`docs/flows.md`](docs/flows.md) for the sequence, state and ER diagrams.
+
 ## 開発を始める
 
 ```bash
@@ -62,6 +97,7 @@ feature は `expo-router` を import しない(画面遷移は app 層が持ち�
 | [`docs/README.md`](docs/README.md) | ドキュメントを足す/どこに書くか迷ったとき |
 | [`docs/requirements.md`](docs/requirements.md) | 仕様の判断に迷ったとき。**要件の最終権威** |
 | [`docs/architecture.md`](docs/architecture.md) | 画面追加・ディレクトリ配置・状態管理を決めるとき |
+| [`docs/flows.md`](docs/flows.md) | 処理の流れやテーブルの関係を図で見たいとき |
 | [`docs/data-model.md`](docs/data-model.md) | DBスキーマ・クエリ・マイグレーションを触るとき |
 | [`docs/content-decisions.md`](docs/content-decisions.md) | 会話文の方針を疑ったとき。**会話文の最終権威** |
 | [`docs/decisions/`](docs/decisions/) | 「なぜこうなっているか」を疑ったとき |

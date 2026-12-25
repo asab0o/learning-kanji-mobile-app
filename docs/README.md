@@ -43,6 +43,7 @@
 | `requirements.md` の 4〜9章 | 現在の仕様と、現在の未決事項。**要件の最終権威** |
 | `architecture.md` | 現在のレイヤ構成と配置ルール |
 | `data-model.md` | 現在のDBスキーマ方針 |
+| `flows.md` | 現在の処理の流れとテーブル構成の図(全体のフローチャートはルートの `README.md`) |
 | `content-spec.md` | `src/content/` の現在の契約 |
 | `会話文集.md` | 会話文の実データの正 |
 | `対象漢字リスト.md` | 対象漢字の実データの正 |
